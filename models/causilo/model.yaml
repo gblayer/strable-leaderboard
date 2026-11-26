@@ -5,7 +5,7 @@ tasks: [regression, binary, multiclass]
 variant: default
 hardware: gpu
 
-package: causilo==1.0.2
+package: causilo==1.5.1
 checkpoint:
   repo: nums-ai/causilo
   revision: 94f2bd91db0737d4da59f347910662905ecb5a09  # "Causilo 1.0.0", the release commit causilo 1.0.2 pins

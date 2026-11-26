@@ -33,7 +33,7 @@ pytabkit==1.7.1
 # learners added after the paper
 structured-data-models==0.2.1  # Kumo Tabular (NVIDIA)
 exaonetabular @ git+https://github.com/LGAI-Research/EXAONE-Tabular.git@841927fc4f2c573db5c88325f64ecc4fe5affd12  # EXAONE Tabular (LG), not on PyPI
-causilo==1.0.2  # Causilo (Nums AI)
+causilo==1.5.1  # Causilo (Nums AI)
 synthefy-nori==0.21.0  # Nori-30M (Synthefy)
 tabfm[pytorch]==1.0.1  # TabFM (Google)
 xiaomi-tabldm @ git+https://github.com/xiaomi-research/xiaomi-tabldm.git@e83da2baaa7357f27290ebf3a1bd1cdc216b6223  # Xiaomi-TabLDM, not on PyPI
