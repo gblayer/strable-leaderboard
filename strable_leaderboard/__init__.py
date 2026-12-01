@@ -30,4 +30,5 @@ EXAMPLES = {"ridge"}
 TEST_PREFIX = "test-"
 # Folder names only the maintainer adds: the paper's learners, and models she adds herself.
 RESERVED = {"ridge", "xgboost", "extratrees", "catboost", "tabpfn-2.5", "tabicl-v2", "realmlp", "tabm", "mambular",
-            "contexttab", "tabstar", "tarte", "causilo", "kumo-tabular-small", "kumo-tabular-medium"}
+            "contexttab", "tabstar", "tarte", "causilo", "causilo-1.5", "kumo-tabular-small",
+            "kumo-tabular-medium"}

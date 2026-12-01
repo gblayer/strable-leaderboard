@@ -27,7 +27,8 @@ def test_tile_selection():
                    "tfidf+kumo-tabular-small", "tfidf+kumo-tabular-medium",
                    *(f"{e}+{m}" for e in ("tile-70b", "case", "lighttar", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")
                      for m in ("tabpfn-2.5", "tabicl-v2", "tabpfn-3", "tabpfn-3.5", "causilo", "kumo-tabular",
-                               "kumo-tabular-medium", "kumo-tabular-small"))}
+                               "kumo-tabular-medium", "kumo-tabular-small")),
+                   *(f"{e}+causilo-1.5" for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b"))}
     assert all(p["variant"] == "default" for p in rows)
     held = {f"{p['encoder']}+{p['model']}" for p in rows if p.get("hold")}
     assert held == {"tile+exaone-tabular"}  # listed, not imported
@@ -49,11 +50,12 @@ def test_tile_selection():
     assert {m: w["feature_window"] for m, w in gemma.items()} == {m: w for m, w in windows.items() if m in gemma}
     for enc, model in [("tile-1b", "llama-3.2-1b_10_layers_v2"), ("tile-gemma-1b", "gemma-3-1b_9_layers_v2")]:  # the same windows
         small = {p["model"]: p["where"] for p in rows if p["encoder"] == enc}
-        assert len(small) == 8 and all(w["model"] == model + "|cell_meanpool|include_numbers|clean" for w in small.values())
+        assert len(small) == 9 and all(w["model"] == model + "|cell_meanpool|include_numbers|clean" for w in small.values())
         assert {m: w["feature_window"] for m, w in small.items()} == {m: w for m, w in windows.items() if m in small}
     assert tuple(PAPER["encoders"][e] for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")) == (
         "TILE-Llama3.1-8B", "TILE-Llama3.1-70B", "TILE-Gemma3-12B", "TILE-Llama3.2-1B", "TILE-Gemma3-1B")  # the board's names
     assert PAPER["learners"]["causilo"] == "Causilo"
+    assert PAPER["learners"]["causilo-1.5"] == "Causilo 1.5"  # one more TILE learner, Nov 2026
     case = [p for p in rows if p["encoder"] == "case"]  # CASE alone, at its pinned commit, every column raw
     assert PAPER["encoders"]["case"] == "CASE" and len(case) == 8
     assert all(p["where"] == {"model": "case-f0bbd5a-h100", "raw_text_card": "all"} and p["date"] == "2026-11"
