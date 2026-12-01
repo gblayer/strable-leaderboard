@@ -1,7 +1,11 @@
 {
- "version": "v0.1.26",
- "built": "2026-11-27",
+ "version": "v0.1.27",
+ "built": "2026-12-01",
  "history": [
+  {
+   "version": "v0.1.27",
+   "note": "Added TILE + Causilo 1.5 (5 TILE encoders)"
+  },
   {
    "version": "v0.1.26",
    "note": "Added CASE + 8 learners (CASE on H100, learners on A40)"
@@ -488,6 +492,151 @@
     96,
     96,
     0.8669
+   ]
+  },
+  {
+   "id": "tile+causilo-1.5",
+   "enc": "TILE-Llama3.1-8B",
+   "lrn": "Causilo 1.5",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "both": [
+    0.8373,
+    22.5665,
+    324,
+    324,
+    0.7889
+   ],
+   "reg": [
+    0.739,
+    20.278,
+    228,
+    228,
+    0.7514
+   ],
+   "clf": [
+    0.9066,
+    33.352,
+    96,
+    96,
+    0.878
+   ]
+  },
+  {
+   "id": "tile-1b+causilo-1.5",
+   "enc": "TILE-Llama3.2-1B",
+   "lrn": "Causilo 1.5",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "both": [
+    0.8245,
+    12.0815,
+    324,
+    324,
+    0.7814
+   ],
+   "reg": [
+    0.7308,
+    10.5346,
+    228,
+    228,
+    0.7423
+   ],
+   "clf": [
+    0.9018,
+    19.0337,
+    96,
+    96,
+    0.8743
+   ]
+  },
+  {
+   "id": "tile-70b+causilo-1.5",
+   "enc": "TILE-Llama3.1-70B",
+   "lrn": "Causilo 1.5",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "both": [
+    0.8294,
+    46.9181,
+    324,
+    324,
+    0.7958
+   ],
+   "reg": [
+    0.7586,
+    41.0832,
+    228,
+    228,
+    0.7598
+   ],
+   "clf": [
+    0.9122,
+    68.1412,
+    96,
+    96,
+    0.8811
+   ]
+  },
+  {
+   "id": "tile-gemma-12b+causilo-1.5",
+   "enc": "TILE-Gemma3-12B",
+   "lrn": "Causilo 1.5",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "both": [
+    0.8328,
+    35.6199,
+    324,
+    324,
+    0.791
+   ],
+   "reg": [
+    0.743,
+    30.8814,
+    228,
+    228,
+    0.7543
+   ],
+   "clf": [
+    0.9123,
+    47.4148,
+    96,
+    96,
+    0.8783
+   ]
+  },
+  {
+   "id": "tile-gemma-1b+causilo-1.5",
+   "enc": "TILE-Gemma3-1B",
+   "lrn": "Causilo 1.5",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "both": [
+    0.8227,
+    10.762,
+    324,
+    324,
+    0.7817
+   ],
+   "reg": [
+    0.7401,
+    9.3714,
+    228,
+    228,
+    0.7427
+   ],
+   "clf": [
+    0.9026,
+    15.4357,
+    96,
+    96,
+    0.8744
    ]
   },
   {
