@@ -59,9 +59,17 @@ date: "2026-10"  # when the source rows were computed; a pipeline's own `date` o
 # the TILE authors with their default settings at the feature window they chose for it on their 27 probing tables, with
 # TILE-Llama3.1-8B's embeddings (300-1200), Nov 2026. The board's Causilo (`causilo`) stays at version 1.0.2, that of the paper.
 
+# Seldon and Seldon-mini (Neuralk-AI; package neuralk-oss 0.3.0, weights huggingface.co/Neuralk-AI/seldon and
+# huggingface.co/Neuralk-AI/seldon-mini, pre-trained on synthetic tables only) are two more learners of the TILE pipelines,
+# run by the TILE authors with their default settings at the feature window they chose for them on their 27 probing
+# tables, with TILE-Llama3.1-8B's embeddings (200-500), Nov 2026. Their licences require Neuralk's consent to publish
+# results: Neuralk gave it in writing on 2 Dec 2026.
+
 learners:  # model folder -> display name, for learners without a models/ folder
   causilo: Causilo
   causilo-1.5: Causilo 1.5
+  seldon: Seldon
+  seldon-mini: Seldon-mini
   kumo-tabular-small: Kumo Tabular (small)
   kumo-tabular-medium: Kumo Tabular (medium)
 
@@ -104,6 +112,8 @@ pipelines:
     num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-800}}
     num-str_latte_causilo: {model: causilo, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-800}}
     num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile, variant: default, date: "2026-11", where: {<<: *tile, feature_window: 300-1200}}
+    num-str_latte_seldon: {model: seldon, encoder: tile, variant: default, date: "2026-11", where: {<<: *tile, feature_window: 200-500}}
+    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile, variant: default, date: "2026-11", where: {<<: *tile, feature_window: 200-500}}
     num-str_latte_exaone: {model: exaone-tabular, encoder: tile, variant: default, hold: true, where: {<<: *tile, feature_window: 150-400}}
     num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-600}}
     num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-600}}
@@ -116,6 +126,8 @@ pipelines:
     num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-800}}
     num-str_latte_causilo: {model: causilo, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-800}}
     num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile-70b, variant: default, date: "2026-11", where: {<<: *tile70b, feature_window: 300-1200}}
+    num-str_latte_seldon: {model: seldon, encoder: tile-70b, variant: default, date: "2026-11", where: {<<: *tile70b, feature_window: 200-500}}
+    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile-70b, variant: default, date: "2026-11", where: {<<: *tile70b, feature_window: 200-500}}
     num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-600}}
     num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-600}}
     num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-600}}
@@ -127,6 +139,8 @@ pipelines:
     num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-800}}
     num-str_latte_causilo: {model: causilo, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-800}}
     num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 300-1200}}
+    num-str_latte_seldon: {model: seldon, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-500}}
+    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-500}}
     num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-600}}
     num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-600}}
     num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-600}}
@@ -137,6 +151,8 @@ pipelines:
     num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-800}}
     num-str_latte_causilo: {model: causilo, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-800}}
     num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 300-1200}}
+    num-str_latte_seldon: {model: seldon, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-500}}
+    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-500}}
     num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-600}}
     num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-600}}
     num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile-1b, variant: default, date: "2026-11", where: {<<: *tile1b, feature_window: 200-600}}
@@ -147,6 +163,8 @@ pipelines:
     num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-800}}
     num-str_latte_causilo: {model: causilo, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-800}}
     num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 300-1200}}
+    num-str_latte_seldon: {model: seldon, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-500}}
+    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-500}}
     num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-600}}
     num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-600}}
     num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile-gemma-1b, variant: default, date: "2026-11", where: {<<: *tilegemma1b, feature_window: 200-600}}
