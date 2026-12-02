@@ -1,4 +1,4 @@
-name: Causilo
+name: Causilo 1.0
 version: "1.0.2"
 end_to_end: false
 tasks: [regression, binary, multiclass]

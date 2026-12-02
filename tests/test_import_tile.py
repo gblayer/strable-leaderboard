@@ -55,7 +55,7 @@ def test_tile_selection():
         assert {m: w["feature_window"] for m, w in small.items()} == {m: w for m, w in windows.items() if m in small}
     assert tuple(PAPER["encoders"][e] for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")) == (
         "TILE-Llama3.1-8B", "TILE-Llama3.1-70B", "TILE-Gemma3-12B", "TILE-Llama3.2-1B", "TILE-Gemma3-1B")  # the board's names
-    assert PAPER["learners"]["causilo"] == "Causilo"
+    assert PAPER["learners"]["causilo"] == "Causilo 1.0"
     assert PAPER["learners"]["causilo-1.5"] == "Causilo 1.5"  # one more TILE learner, Nov 2026
     assert (PAPER["learners"]["seldon"], PAPER["learners"]["seldon-mini"]) == ("Seldon", "Seldon-mini")
     case = [p for p in rows if p["encoder"] == "case"]  # CASE alone, at its pinned commit, every column raw

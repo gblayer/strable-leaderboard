@@ -66,7 +66,7 @@ date: "2026-10"  # when the source rows were computed; a pipeline's own `date` o
 # results: Neuralk gave it in writing on 2 Dec 2026.
 
 learners:  # model folder -> display name, for learners without a models/ folder
-  causilo: Causilo
+  causilo: Causilo 1.0
   causilo-1.5: Causilo 1.5
   seldon: Seldon
   seldon-mini: Seldon-mini
