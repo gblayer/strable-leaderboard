@@ -45,6 +45,7 @@ def test_tile_selection():
     assert all(w["model"] == "llama3_14_layers_v2|cell_meanpool|include_numbers|clean" and w["window_total"] for w in tile)
     tile70b = {p["model"]: p["where"] for p in rows if p["encoder"] == "tile-70b"}  # TILE-Llama3.1-70B: the same windows
     assert all(w["model"] == "llama-3.1-70b_32_layers_v2|cell_meanpool|include_numbers|clean" for w in tile70b.values())
+    assert all(p.get("encoder_gpu") == "tile_gpu" for p in rows if p["encoder"] == "tile-70b" and p.get("hardware") != "api")
     assert {m: w["feature_window"] for m, w in tile70b.items()} == {m: w for m, w in windows.items() if m in tile70b}
     gemma = {p["model"]: p["where"] for p in rows if p["encoder"] == "tile-gemma-12b"}  # TILE-Gemma3-12B: the same windows
     assert all(w["model"] == "gemma-3-12b_21_layers_v2|cell_meanpool|include_numbers|clean" for w in gemma.values())

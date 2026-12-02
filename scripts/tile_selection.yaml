@@ -24,7 +24,8 @@
 date: "2026-10"  # when the source rows were computed; a pipeline's own `date` overrides it
 # hardware: the GPU of each source row when its CSV records one (column `gpu`), else the pipeline's own
 # `hardware`, else "paper" (not recorded)
-# encoder_gpu: the source column of the GPU the encoder ran on, when not the learner's (CASE: case_gpu); the rows
+# encoder_gpu: the source column of the GPU the encoder ran on, when not the learner's (CASE: case_gpu; TILE-Llama3.1-70B:
+# tile_gpu, from the TILE authors' extraction records, NVIDIA H100 NVL for every table); the rows
 # then record both GPUs, the encoder's first
 # Tf-Idf + Causilo: the GPU its job logs and launcher show; its CSV has no `gpu` column
 # TILE + ChakraTab (medium): ChakraTab runs on YHat Labs' API, called as the board calls it (models/chakra-tab-medium),
@@ -121,17 +122,17 @@ pipelines:
     num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-600}}
     num-str_latte_chakra_tab: {model: chakra-tab-medium, encoder: tile, variant: default, date: "2026-11", hardware: api, api_version: chakra-tab-2026-10, where: {<<: *tile, feature_window: 200-600}}
   strable_tile_70b.csv:  # TILE-Llama3.1-70B, the same windows; EXAONE-Tabular was not run on it
-    num-str_latte_tabpfn: {model: tabpfn-2.5, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-400}}
-    num-str_latte_tabicl: {model: tabicl-v2, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-800}}
-    num-str_latte_tabpfn3: {model: tabpfn-3, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 150-400}}
-    num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-800}}
-    num-str_latte_causilo: {model: causilo, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-800}}
-    num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile-70b, variant: default, date: "2026-11", where: {<<: *tile70b, feature_window: 300-1200}}
-    num-str_latte_seldon: {model: seldon, encoder: tile-70b, variant: default, date: "2026-11", where: {<<: *tile70b, feature_window: 200-500}}
-    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile-70b, variant: default, date: "2026-11", where: {<<: *tile70b, feature_window: 200-500}}
-    num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-600}}
-    num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-600}}
-    num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile-70b, variant: default, where: {<<: *tile70b, feature_window: 200-600}}
+    num-str_latte_tabpfn: {model: tabpfn-2.5, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-400}}
+    num-str_latte_tabicl: {model: tabicl-v2, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-800}}
+    num-str_latte_tabpfn3: {model: tabpfn-3, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 150-400}}
+    num-str_latte_tabpfn3.5: {model: tabpfn-3.5, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-800}}
+    num-str_latte_causilo: {model: causilo, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-800}}
+    num-str_latte_causilo1.5: {model: causilo-1.5, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, date: "2026-11", where: {<<: *tile70b, feature_window: 300-1200}}
+    num-str_latte_seldon: {model: seldon, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, date: "2026-11", where: {<<: *tile70b, feature_window: 200-500}}
+    num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, date: "2026-11", where: {<<: *tile70b, feature_window: 200-500}}
+    num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-600}}
+    num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-600}}
+    num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile-70b, variant: default, encoder_gpu: tile_gpu, where: {<<: *tile70b, feature_window: 200-600}}
     num-str_latte_chakra_tab: {model: chakra-tab-medium, encoder: tile-70b, variant: default, date: "2026-11", hardware: api, api_version: chakra-tab-2026-10, where: {<<: *tile70b, feature_window: 200-600}}
   strable_tile_gemma12b.csv:  # TILE-Gemma3-12B, the same windows
     num-str_latte_tabpfn: {model: tabpfn-2.5, encoder: tile-gemma-12b, variant: default, date: "2026-11", where: {<<: *tilegemma, feature_window: 200-400}}
