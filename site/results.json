@@ -1,7 +1,11 @@
 {
- "version": "v0.1.29",
+ "version": "v0.1.30",
  "built": "2026-12-02",
  "history": [
+  {
+   "version": "v0.1.30",
+   "note": "Learner names Causilo 1.0 and Causilo 1.5; TILE-Llama3.1-70B shown as H100 embedding + A100/A40 learners"
+  },
   {
    "version": "v0.1.29",
    "note": "Removed the notes of the Seldon and Seldon-mini pipelines"
@@ -183,7 +187,7 @@
   {
    "id": "case+causilo",
    "enc": "CASE",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA H100 NVL embedding, NVIDIA A40 learners",
@@ -215,7 +219,7 @@
   {
    "id": "lighttar+causilo",
    "enc": "LightTAR",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A40",
@@ -244,7 +248,7 @@
   {
    "id": "llama-3.1-8b-first30+causilo",
    "enc": "LLaMA-3.1-8B · first-30",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A40",
@@ -273,7 +277,7 @@
   {
    "id": "minilm-l6-v2-pca30+causilo",
    "enc": "MiniLM-L6-v2 · PCA-30",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A40",
@@ -302,7 +306,7 @@
   {
    "id": "qwen-3-8b-first30+causilo",
    "enc": "Qwen-3-8B · first-30",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A40",
@@ -331,7 +335,7 @@
   {
    "id": "tfidf+causilo",
    "enc": "Tf-Idf",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA H100 80GB HBM3",
@@ -360,7 +364,7 @@
   {
    "id": "tile+causilo",
    "enc": "TILE-Llama3.1-8B",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
@@ -389,7 +393,7 @@
   {
    "id": "tile-1b+causilo",
    "enc": "TILE-Llama3.2-1B",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
@@ -418,10 +422,10 @@
   {
    "id": "tile-70b+causilo",
    "enc": "TILE-Llama3.1-70B",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8197,
     39.4062,
@@ -447,7 +451,7 @@
   {
    "id": "tile-gemma-12b+causilo",
    "enc": "TILE-Gemma3-12B",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
@@ -476,7 +480,7 @@
   {
    "id": "tile-gemma-1b+causilo",
    "enc": "TILE-Gemma3-1B",
-   "lrn": "Causilo",
+   "lrn": "Causilo 1.0",
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
@@ -566,7 +570,7 @@
    "lrn": "Causilo 1.5",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8294,
     46.9181,
@@ -1680,7 +1684,7 @@
    "lrn": "Kumo Tabular",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8385,
     43.0726,
@@ -1914,7 +1918,7 @@
    "lrn": "Kumo Tabular (medium)",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8312,
     40.8171,
@@ -2148,7 +2152,7 @@
    "lrn": "Kumo Tabular (small)",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8256,
     39.1172,
@@ -2821,7 +2825,7 @@
    "lrn": "Seldon",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8228,
     40.5212,
@@ -2966,7 +2970,7 @@
    "lrn": "Seldon-mini",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8257,
     39.3116,
@@ -3428,7 +3432,7 @@
    "lrn": "TabICLv2",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.7998,
     37.0016,
@@ -4082,7 +4086,7 @@
    "lrn": "TabPFN-2.5",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8145,
     50.1249,
@@ -4404,7 +4408,7 @@
    "lrn": "TabPFN-3",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.7963,
     39.4057,
@@ -4726,7 +4730,7 @@
    "lrn": "TabPFN-3.5",
    "kind": "modular",
    "variant": "default",
-   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "hw": "NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
    "both": [
     0.8071,
     44.3886,
