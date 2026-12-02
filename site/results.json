@@ -1,7 +1,11 @@
 {
- "version": "v0.1.27",
- "built": "2026-12-01",
+ "version": "v0.1.28",
+ "built": "2026-12-02",
  "history": [
+  {
+   "version": "v0.1.28",
+   "note": "Added TILE + Seldon and TILE + Seldon-mini (5 TILE encoders)"
+  },
   {
    "version": "v0.1.27",
    "note": "Added TILE + Causilo 1.5 (5 TILE encoders)"
@@ -2747,6 +2751,306 @@
     96,
     96,
     0.8043
+   ]
+  },
+  {
+   "id": "tile+seldon",
+   "enc": "TILE-Llama3.1-8B",
+   "lrn": "Seldon",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
+   "both": [
+    0.8309,
+    16.1236,
+    324,
+    324,
+    0.7806
+   ],
+   "reg": [
+    0.7325,
+    15.7777,
+    228,
+    228,
+    0.7407
+   ],
+   "clf": [
+    0.9018,
+    21.8783,
+    96,
+    96,
+    0.8755
+   ]
+  },
+  {
+   "id": "tile-1b+seldon",
+   "enc": "TILE-Llama3.2-1B",
+   "lrn": "Seldon",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
+   "both": [
+    0.8178,
+    7.2174,
+    324,
+    324,
+    0.7737
+   ],
+   "reg": [
+    0.7254,
+    6.3823,
+    228,
+    228,
+    0.7321
+   ],
+   "clf": [
+    0.8987,
+    9.3205,
+    96,
+    96,
+    0.8724
+   ]
+  },
+  {
+   "id": "tile-70b+seldon",
+   "enc": "TILE-Llama3.1-70B",
+   "lrn": "Seldon",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
+   "both": [
+    0.8228,
+    40.5212,
+    324,
+    324,
+    0.7874
+   ],
+   "reg": [
+    0.7449,
+    38.3832,
+    228,
+    228,
+    0.7489
+   ],
+   "clf": [
+    0.9081,
+    49.2997,
+    96,
+    96,
+    0.8787
+   ]
+  },
+  {
+   "id": "tile-gemma-12b+seldon",
+   "enc": "TILE-Gemma3-12B",
+   "lrn": "Seldon",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
+   "both": [
+    0.8346,
+    29.5325,
+    324,
+    324,
+    0.7839
+   ],
+   "reg": [
+    0.741,
+    27.2211,
+    228,
+    228,
+    0.7448
+   ],
+   "clf": [
+    0.9057,
+    37.8819,
+    96,
+    96,
+    0.8765
+   ]
+  },
+  {
+   "id": "tile-gemma-1b+seldon",
+   "enc": "TILE-Gemma3-1B",
+   "lrn": "Seldon",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
+   "both": [
+    0.8112,
+    6.1419,
+    324,
+    324,
+    0.7735
+   ],
+   "reg": [
+    0.7307,
+    5.272,
+    228,
+    228,
+    0.7318
+   ],
+   "clf": [
+    0.8995,
+    8.0222,
+    96,
+    96,
+    0.8724
+   ]
+  },
+  {
+   "id": "tile+seldon-mini",
+   "enc": "TILE-Llama3.1-8B",
+   "lrn": "Seldon-mini",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
+   "both": [
+    0.8262,
+    15.3001,
+    324,
+    324,
+    0.7769
+   ],
+   "reg": [
+    0.7282,
+    15.0638,
+    228,
+    228,
+    0.7368
+   ],
+   "clf": [
+    0.8998,
+    18.746,
+    96,
+    96,
+    0.8721
+   ]
+  },
+  {
+   "id": "tile-1b+seldon-mini",
+   "enc": "TILE-Llama3.2-1B",
+   "lrn": "Seldon-mini",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
+   "both": [
+    0.8143,
+    5.773,
+    324,
+    324,
+    0.77
+   ],
+   "reg": [
+    0.7217,
+    5.4481,
+    228,
+    228,
+    0.7286
+   ],
+   "clf": [
+    0.8975,
+    6.0549,
+    96,
+    96,
+    0.8684
+   ]
+  },
+  {
+   "id": "tile-70b+seldon-mini",
+   "enc": "TILE-Llama3.1-70B",
+   "lrn": "Seldon-mini",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
+   "both": [
+    0.8257,
+    39.3116,
+    324,
+    324,
+    0.7839
+   ],
+   "reg": [
+    0.7481,
+    37.953,
+    228,
+    228,
+    0.7454
+   ],
+   "clf": [
+    0.9062,
+    45.9802,
+    96,
+    96,
+    0.8755
+   ]
+  },
+  {
+   "id": "tile-gemma-12b+seldon-mini",
+   "enc": "TILE-Gemma3-12B",
+   "lrn": "Seldon-mini",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
+   "both": [
+    0.8279,
+    28.5493,
+    324,
+    324,
+    0.7798
+   ],
+   "reg": [
+    0.7372,
+    26.2846,
+    228,
+    228,
+    0.7405
+   ],
+   "clf": [
+    0.9004,
+    34.695,
+    96,
+    96,
+    0.8733
+   ]
+  },
+  {
+   "id": "tile-gemma-1b+seldon-mini",
+   "enc": "TILE-Gemma3-1B",
+   "lrn": "Seldon-mini",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
+   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
+   "both": [
+    0.8083,
+    4.7722,
+    324,
+    324,
+    0.7702
+   ],
+   "reg": [
+    0.7302,
+    4.6025,
+    228,
+    228,
+    0.7288
+   ],
+   "clf": [
+    0.8956,
+    5.3287,
+    96,
+    96,
+    0.8685
    ]
   },
   {
