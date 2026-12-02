@@ -57,7 +57,8 @@ date: "2026-10"  # when the source rows were computed; a pipeline's own `date` o
 # Causilo 1.5 (Nums AI; package causilo 1.5.0, weights huggingface.co/nums-ai/causilo-1.5, paper
 # https://arxiv.org/abs/2609.22866; pre-trained on synthetic tables only) is one more learner of the TILE pipelines, run by
 # the TILE authors with their default settings at the feature window they chose for it on their 27 probing tables, with
-# TILE-Llama3.1-8B's embeddings (300-1200), Nov 2026. The board's Causilo (`causilo`) stays at version 1.0.2, that of the paper.
+# TILE-Llama3.1-8B's embeddings (300-1200), Nov 2026. The board's Causilo 1.0 (`causilo`) keeps the paper's Causilo 1.0
+# weights, run under package 1.5.1; its published results ran with package 1.0.2.
 
 # Seldon and Seldon-mini (Neuralk-AI; package neuralk-oss 0.3.0, weights huggingface.co/Neuralk-AI/seldon and
 # huggingface.co/Neuralk-AI/seldon-mini, pre-trained on synthetic tables only) are two more learners of the TILE pipelines,
@@ -66,7 +67,7 @@ date: "2026-10"  # when the source rows were computed; a pipeline's own `date` o
 # results: Neuralk gave it in writing on 2 Dec 2026.
 
 learners:  # model folder -> display name, for learners without a models/ folder
-  causilo: Causilo
+  causilo: Causilo 1.0
   causilo-1.5: Causilo 1.5
   seldon: Seldon
   seldon-mini: Seldon-mini
