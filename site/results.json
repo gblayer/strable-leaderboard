@@ -2760,7 +2760,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
    "both": [
     0.8309,
     16.1236,
@@ -2790,7 +2789,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
    "both": [
     0.8178,
     7.2174,
@@ -2820,7 +2818,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
    "both": [
     0.8228,
     40.5212,
@@ -2850,7 +2847,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
    "both": [
     0.8346,
     29.5325,
@@ -2880,7 +2876,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by NEURALK-AI under the Seldon Research and Evaluation License. Non-commercial use only. All rights reserved.",
    "both": [
     0.8112,
     6.1419,
@@ -2910,7 +2905,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
    "both": [
     0.8262,
     15.3001,
@@ -2940,7 +2934,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
    "both": [
     0.8143,
     5.773,
@@ -2970,7 +2963,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
    "both": [
     0.8257,
     39.3116,
@@ -3000,7 +2992,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
    "both": [
     0.8279,
     28.5493,
@@ -3030,7 +3021,6 @@
    "kind": "modular",
    "variant": "default",
    "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40",
-   "note": "Seldon is licensed by Neuralk AI under the Seldon Model License Agreement. All rights reserved.",
    "both": [
     0.8083,
     4.7722,
