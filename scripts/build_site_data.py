@@ -17,8 +17,8 @@ view alone: no "both" view, no view for the other family.
 As in the paper's Figure 4a, score is the median over the fold rows of the view of R² or AUC, and
 time the median of the total run time per 1,000 samples (encoding, training and prediction
 seconds over the table's rows); mean score, their mean, is the page's other Score. A view with fewer
-fold rows than expected is shown with an incomplete tag and its share of fold rows; ``--check`` refuses a view
-with fewer than MIN_COVERAGE (85%) of them. ``hw`` lists the hardware the rows ran on,
+fold rows than expected (out of GPU memory on the others) is shown with an OOM tag and its share of fold rows;
+``--check`` refuses a view with fewer than MIN_COVERAGE (85%) of them. ``hw`` lists the hardware the rows ran on,
 when recorded. ``note`` is the maintainer's one-sentence note on a pipeline, from ``site/notes.json``
 ({pipeline id: note}, next to the JSON), which the page shows when the pipeline is hovered. The page
 computes the ranking and the Pareto front from this file.

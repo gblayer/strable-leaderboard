@@ -123,7 +123,7 @@ pipelines:
     num-str_latte_seldon: {model: seldon, encoder: tile, variant: default, date: "2026-11", where: {<<: *tile, feature_window: 200-500}}
     num-str_latte_seldon_mini: {model: seldon-mini, encoder: tile, variant: default, date: "2026-11", where: {<<: *tile, feature_window: 200-500}}
     num-str_latte_inpriora: {model: inpriora, encoder: tile, variant: default, date: "2026-11", where: {<<: *tile, feature_window: 200-800}}
-    num-str_latte_exaone: {model: exaone-tabular, encoder: tile, variant: default, where: {<<: *tile, feature_window: 150-400}}
+    num-str_latte_exaone: {model: exaone-tabular, encoder: tile, variant: default, hold: true, where: {<<: *tile, feature_window: 150-400}}
     num-str_latte_kumo_large: {model: kumo-tabular, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-600}}
     num-str_latte_kumo_medium: {model: kumo-tabular-medium, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-600}}
     num-str_latte_kumo_small: {model: kumo-tabular-small, encoder: tile, variant: default, where: {<<: *tile, feature_window: 200-600}}

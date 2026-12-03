@@ -4,8 +4,8 @@
 
 One row per (encoder, variant, table, outer fold). Prints the problems found and the coverage
 per view (fold rows with a score out of those expected), and exits non-zero on any problem. Missing
-tables or folds are not a problem: the board shows the pipeline with its coverage and an
-incomplete tag. The Checks workflow runs it on every results pull request, and the Claude
+tables or folds are not a problem here: the board shows a pipeline whose missing folds ran out of GPU
+memory with its coverage and an OOM tag. The Checks workflow runs it on every results pull request, and the Claude
 review reads its output.
 
 A row carries ``total_s`` (the runner and the paper time fit and predict together) or, in older
