@@ -303,7 +303,7 @@ def test_a_new_env_is_built_next_to_the_live_one_then_swapped_in(tmp_path, monke
     prepare.build_env(cache)  # the same lock: nothing is built
     assert len(calls) == n
     stale = cache / "env.old-20260101-000000"; stale.mkdir()
-    os.utime(stale, (time.time() - 4 * 86400,) * 2)
+    os.utime(stale, (time.time() - (prepare.OLD_ENV_DAYS + 1) * 86400,) * 2)
     lock.write_text("numpy==2.3.5\npandas==2.3.3\n")
     prepare.build_env(cache)
     (old,) = cache.glob("env.old-*")  # the stale one removed, the one just replaced kept

@@ -440,7 +440,7 @@ def test_a_pipeline_already_on_the_board_is_not_run_again(tmp_path):
 
 
 def test_a_listed_model_gets_a_longer_run_time(clone):
-    """run_array.sh: 12 h per run task, 48 h for the models it lists (EXAONE Tabular)."""
+    """run_array.sh: 12 h per run task, 7 days for the models it lists (EXAONE Tabular)."""
     d = clone
     for name in ("exaone-tabular", "extratrees"):
         (d.root / "models" / name).mkdir(parents=True, exist_ok=True)
@@ -451,7 +451,7 @@ def test_a_listed_model_gets_a_longer_run_time(clone):
         subprocess.run(["bash", str(d.root / "scripts" / "run_array.sh"), str(tasks)], check=True, env=env,
                        capture_output=True)
     lines = (d.tmp / "sbatch.log").read_text().splitlines()
-    assert "--time=48:00:00" in lines[-2] and "--time=12:00:00" in lines[-1]
+    assert "--time=7-00:00:00" in lines[-2] and "--time=12:00:00" in lines[-1]
 
 
 def test_a_model_can_get_its_own_sbatch_flags(clone):

@@ -42,7 +42,7 @@ from strable_leaderboard.card import checkpoint_bytes, default_cache, fetch_chec
 
 PYTHON = "3.12.12"  # the paper's interpreter
 MAX_CHECKPOINT_BYTES = 20e9
-OLD_ENV_DAYS = 3  # longer than the longest task (48 h): no job still reads an env replaced that long ago
+OLD_ENV_DAYS = 8  # longer than the longest task (7 days): no job still reads an env replaced that long ago
 LARGE_CHECKPOINTS: set[str] = set()  # model folders allowed a checkpoint above the cap
 # Debian bookworm with gcc and the C library headers (buildpack-deps:bookworm, 351 MB compressed), for
 # every model: Triton, which some packages run (Kumo Tabular's), compiles a small C launcher when its
