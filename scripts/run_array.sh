@@ -46,8 +46,8 @@ if [ -z "${SLURM_ARRAY_TASK_ID:-}" ]; then
   # The card's hardware and, for an API model, its api.concurrency.
   hw_of() { "$PY" -c 'import sys, yaml; c = yaml.safe_load(open(sys.argv[1])); print(c["hardware"], (c.get("api") or {}).get("concurrency", 0))' "$ROOT/$1/model.yaml"; }
   # Time limit of one run task: 12 h, longer for the models listed here (the maintainer's choice;
-  # EXAONE Tabular takes hours per fold on the largest tables at its default settings).
-  run_time() { case "$(basename "$1")" in exaone-tabular) echo 48:00:00 ;; *) echo 12:00:00 ;; esac; }
+  # EXAONE Tabular takes up to days per fold on the largest tables at its default settings).
+  run_time() { case "$(basename "$1")" in exaone-tabular) echo 7-00:00:00 ;; *) echo 12:00:00 ;; esac; }
   conc=0; serial=
   case "$a" in
     embed) kind=embed; time=12:00:00; hw=gpu; name= ;;
