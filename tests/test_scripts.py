@@ -55,6 +55,9 @@ def test_build_site_data(tmp_path):
     assert t["reg"][1] > 0  # imported rows: their total run time
     assert t["reg"][2:4] == [225, 228] and t["clf"][2:4] == [95, 96]  # a table missing in reg, a score in clf: both incomplete
     assert problems(data) == []
+    low = json.loads(json.dumps(data))
+    low["pipelines"][1]["reg"][2] = 193  # 193 of 228 fold rows: below 85%
+    assert problems(low) == ["tfidf+ridge:tuned reg: expected [score <= 1, time > 0, fold rows >= 85% of 228, 228, mean <= 1]"]
     long = pd.read_parquet(tmp_path / "results.parquet")  # all views, one row per pipeline and view
     assert len(long) == 6 and set(long["view"]) == {"both", "reg", "clf"} and long["pareto_front"].dtype == bool
     assert parquet_problems(data, tmp_path / "results.parquet") == []

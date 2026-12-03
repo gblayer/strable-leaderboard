@@ -17,7 +17,8 @@ view alone: no "both" view, no view for the other family.
 As in the paper's Figure 4a, score is the median over the fold rows of the view of R² or AUC, and
 time the median of the total run time per 1,000 samples (encoding, training and prediction
 seconds over the table's rows); mean score, their mean, is the page's other Score. A view with fewer
-fold rows than expected is shown with an incomplete tag. ``hw`` lists the hardware the rows ran on,
+fold rows than expected is shown with an incomplete tag and its share of fold rows; ``--check`` refuses a view
+with fewer than MIN_COVERAGE (85%) of them. ``hw`` lists the hardware the rows ran on,
 when recorded. ``note`` is the maintainer's one-sentence note on a pipeline, from ``site/notes.json``
 ({pipeline id: note}, next to the JSON), which the page shows when the pipeline is hovered. The page
 computes the ranking and the Pareto front from this file.
@@ -63,6 +64,7 @@ from strable_leaderboard.metrics import VARIANTS, VIEWS, expected_folds, pareto_
 
 VIEW_KEYS = {"both": "both", "regression": "reg", "classification": "clf"}
 VIEW_NAMES = {"both": "Both (R² & AUC)", "reg": "Regression (R²)", "clf": "Classification (AUC)"}
+MIN_COVERAGE = 0.85  # the share of a view's fold rows a published pipeline needs at least
 SITE = "https://gblayer.github.io/strable-leaderboard/"
 CITATION = ("Blayer et al., STRABLE: Benchmarking Tabular Machine Learning with Strings, arXiv:2605.12292 (2026), "
             "https://arxiv.org/abs/2605.12292")
@@ -353,8 +355,9 @@ def problems(data: dict) -> list[str]:
             if v is None:
                 continue
             if (len(v) != 5 or v[0] is None or v[0] > 1 or v[1] is None or v[1] <= 0
-                    or not 0 < v[2] <= v[3] or v[3] != expected[view] or v[4] is None or v[4] > 1):
-                out.append(f"{p.get('id')} {view}: expected [score <= 1, time > 0, fold rows, {expected[view]}, mean <= 1]")
+                    or not MIN_COVERAGE * v[3] <= v[2] <= v[3] or v[3] != expected[view] or v[4] is None or v[4] > 1):
+                out.append(f"{p.get('id')} {view}: expected [score <= 1, time > 0, fold rows >= {MIN_COVERAGE:.0%} of {expected[view]}, "
+                           f"{expected[view]}, mean <= 1]")
             elif view == "clf" and min(v[0], v[4]) < 0:
                 out.append(f"{p.get('id')} {view}: AUC below 0")
     return out
