@@ -29,10 +29,10 @@ def test_tile_selection():
                      for m in ("tabpfn-2.5", "tabicl-v2", "tabpfn-3", "tabpfn-3.5", "causilo", "kumo-tabular",
                                "kumo-tabular-medium", "kumo-tabular-small")),
                    *(f"{e}+{m}" for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")
-                     for m in ("causilo-1.5", "seldon", "seldon-mini"))}
+                     for m in ("causilo-1.5", "seldon", "seldon-mini", "inpriora"))}
     assert all(p["variant"] == "default" for p in rows)
     held = {f"{p['encoder']}+{p['model']}" for p in rows if p.get("hold")}
-    assert held == {"tile+exaone-tabular"}  # listed, not imported
+    assert held == set()  # `hold: true`: listed, not imported
     assert {f"{p['encoder']}+{p['model']}" for ms in imported(SELECTION["pipelines"]).values() for p in ms.values()} == ids - held
     assert "tfidf" in ENCODERS  # Tf-Idf + Causilo: the id the runner gives models/causilo with its tfidf encoder
     windows = {p["model"]: p["where"]["feature_window"] for p in rows if p["encoder"] == "tile"}  # one per learner
@@ -52,13 +52,14 @@ def test_tile_selection():
     assert {m: w["feature_window"] for m, w in gemma.items()} == {m: w for m, w in windows.items() if m in gemma}
     for enc, model in [("tile-1b", "llama-3.2-1b_10_layers_v2"), ("tile-gemma-1b", "gemma-3-1b_9_layers_v2")]:  # the same windows
         small = {p["model"]: p["where"] for p in rows if p["encoder"] == enc}
-        assert len(small) == 11 and all(w["model"] == model + "|cell_meanpool|include_numbers|clean" for w in small.values())
+        assert len(small) == 12 and all(w["model"] == model + "|cell_meanpool|include_numbers|clean" for w in small.values())
         assert {m: w["feature_window"] for m, w in small.items()} == {m: w for m, w in windows.items() if m in small}
     assert tuple(PAPER["encoders"][e] for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")) == (
         "TILE-Llama3.1-8B", "TILE-Llama3.1-70B", "TILE-Gemma3-12B", "TILE-Llama3.2-1B", "TILE-Gemma3-1B")  # the board's names
     assert PAPER["learners"]["causilo"] == "Causilo 1.0"
     assert PAPER["learners"]["causilo-1.5"] == "Causilo 1.5"  # one more TILE learner, Nov 2026
     assert (PAPER["learners"]["seldon"], PAPER["learners"]["seldon-mini"]) == ("Seldon", "Seldon-mini")
+    assert PAPER["learners"]["inpriora"] == "Inpriora"  # one more TILE learner, Nov 2026, on the five TILE encoders
     case = [p for p in rows if p["encoder"] == "case"]  # CASE alone, at its pinned commit, every column raw
     assert PAPER["encoders"]["case"] == "CASE" and len(case) == 8
     assert all(p["where"] == {"model": "case-f0bbd5a-h100", "raw_text_card": "all"} and p["date"] == "2026-11"
