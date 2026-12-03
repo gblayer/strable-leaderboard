@@ -1,7 +1,11 @@
 {
- "version": "v0.1.30",
- "built": "2026-12-02",
+ "version": "v0.1.31",
+ "built": "2026-12-03",
  "history": [
+  {
+   "version": "v0.1.31",
+   "note": "Inpriora with the five TILE encoders and TabFM with MiniLM, Llama-3.1-8B and Qwen-3-8B, tagged OOM"
+  },
   {
    "version": "v0.1.30",
    "note": "Learner names Causilo 1.0 and Causilo 1.5; TILE-Llama3.1-70B shown as H100 embedding + A100/A40 learners"
@@ -1441,6 +1445,151 @@
     96,
     96,
     0.8608
+   ]
+  },
+  {
+   "id": "tile+inpriora",
+   "enc": "TILE-Llama3.1-8B",
+   "lrn": "Inpriora",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.8167,
+    12.634,
+    321,
+    324,
+    0.7736
+   ],
+   "reg": [
+    0.7196,
+    12.2796,
+    225,
+    228,
+    0.733
+   ],
+   "clf": [
+    0.8947,
+    18.0184,
+    96,
+    96,
+    0.869
+   ]
+  },
+  {
+   "id": "tile-1b+inpriora",
+   "enc": "TILE-Llama3.2-1B",
+   "lrn": "Inpriora",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.813,
+    6.5061,
+    321,
+    324,
+    0.7658
+   ],
+   "reg": [
+    0.7125,
+    6.1629,
+    225,
+    228,
+    0.7236
+   ],
+   "clf": [
+    0.8886,
+    7.4078,
+    96,
+    96,
+    0.8648
+   ]
+  },
+  {
+   "id": "tile-70b+inpriora",
+   "enc": "TILE-Llama3.1-70B",
+   "lrn": "Inpriora",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA H100 NVL, NVIDIA H100 NVL embedding, NVIDIA A100-PCIE-40GB learners, NVIDIA H100 NVL embedding, NVIDIA A40 learners",
+   "both": [
+    0.8146,
+    36.7145,
+    321,
+    324,
+    0.7806
+   ],
+   "reg": [
+    0.7424,
+    33.5922,
+    225,
+    228,
+    0.7412
+   ],
+   "clf": [
+    0.9048,
+    44.1832,
+    96,
+    96,
+    0.8729
+   ]
+  },
+  {
+   "id": "tile-gemma-12b+inpriora",
+   "enc": "TILE-Gemma3-12B",
+   "lrn": "Inpriora",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.8216,
+    28.1782,
+    321,
+    324,
+    0.7762
+   ],
+   "reg": [
+    0.7265,
+    27.5928,
+    225,
+    228,
+    0.7366
+   ],
+   "clf": [
+    0.8918,
+    39.0358,
+    96,
+    96,
+    0.8688
+   ]
+  },
+  {
+   "id": "tile-gemma-1b+inpriora",
+   "enc": "TILE-Gemma3-1B",
+   "lrn": "Inpriora",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A100-PCIE-40GB, NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.8087,
+    5.0999,
+    321,
+    324,
+    0.7644
+   ],
+   "reg": [
+    0.7167,
+    5.0311,
+    225,
+    228,
+    0.7221
+   ],
+   "clf": [
+    0.8885,
+    5.9313,
+    96,
+    96,
+    0.8635
    ]
   },
   {
@@ -3136,6 +3285,93 @@
     96,
     96,
     0.8609
+   ]
+  },
+  {
+   "id": "llama-3.1-8b-first30+tabfm",
+   "enc": "LLaMA-3.1-8B · first-30",
+   "lrn": "TabFM",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.7948,
+    72.7182,
+    321,
+    324,
+    0.7547
+   ],
+   "reg": [
+    0.696,
+    63.7953,
+    225,
+    228,
+    0.7066
+   ],
+   "clf": [
+    0.8926,
+    115.7932,
+    96,
+    96,
+    0.8674
+   ]
+  },
+  {
+   "id": "minilm-l6-v2-pca30+tabfm",
+   "enc": "MiniLM-L6-v2 · PCA-30",
+   "lrn": "TabFM",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.7905,
+    31.3186,
+    321,
+    324,
+    0.7488
+   ],
+   "reg": [
+    0.6942,
+    33.6219,
+    225,
+    228,
+    0.6972
+   ],
+   "clf": [
+    0.8938,
+    28.4208,
+    96,
+    96,
+    0.8698
+   ]
+  },
+  {
+   "id": "qwen-3-8b-first30+tabfm",
+   "enc": "Qwen-3-8B · first-30",
+   "lrn": "TabFM",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "NVIDIA A40, NVIDIA H100 NVL",
+   "both": [
+    0.7971,
+    75.8683,
+    321,
+    324,
+    0.7573
+   ],
+   "reg": [
+    0.6886,
+    68.4041,
+    225,
+    228,
+    0.7092
+   ],
+   "clf": [
+    0.8947,
+    134.0823,
+    96,
+    96,
+    0.8698
    ]
   },
   {
