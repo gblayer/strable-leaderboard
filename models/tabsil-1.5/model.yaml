@@ -1,0 +1,19 @@
+name: TabSil 1.5
+version: "1.5"
+end_to_end: false
+tasks: [regression, binary, multiclass]
+variant: default
+hardware: gpu
+
+package: tabsil==0.2.2
+checkpoint:
+  repo: aiden-jeon/tabsil-1-5
+  revision: dc1cdfafecbb6e0483309c3e7cf05f4b39777778  # the tag v1.5; one checkpoint for both tasks
+  files: [model.safetensors, config.json]
+licence: Apache-2.0  # code and weights
+# Model card: "It was trained only on synthetic tables from the TabICLv2 graph SCM prior, extended with
+# two groups of table transforms adapted from Kumo-Tabular's prior"; Limitations: "The model never saw
+# real data during training."
+pretraining_data: synthetic
+
+code: https://github.com/Aiden-Jeon/tabsil
