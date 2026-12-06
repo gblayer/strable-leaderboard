@@ -126,6 +126,7 @@ tababax @ git+https://github.com/tababax-research/TabAbax@ef09729c767d7b33384330
 tabfm==1.0.1
 tabicl==2.0.3
 tabpfn==9.0.0
+tabsil==0.2.2
 tabstar==1.1.15
 threadpoolctl==3.6.0
 tokenizers==0.23.3

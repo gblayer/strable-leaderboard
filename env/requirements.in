@@ -41,6 +41,7 @@ autogluon.tabular[mitra]==1.6.3  # Mitra-v2 (AutoGluon)
 ftfm @ git+https://github.com/machinelearningnuremberg/ftfm-official@7e5e237daa26ef20f0faec1650d000b04de5122e  # FTFM-1, not on PyPI
 tababax @ git+https://github.com/tababax-research/TabAbax@ef09729c767d7b333843303d60623b78dd42a911  # TabAbax (BaiRong), not on PyPI
 LimiX @ git+https://github.com/limix-ldm-ai/LimiX@a917fa052eb637db98318b65712def280055ec34  # LimiX-2 (Stable AI), not on PyPI under its name
+tabsil==0.2.2  # TabSil 1.5
 
 # dependencies the paper's freeze holds at versions the pins above cannot use
 click==8.5.0  # 8.3.0 in the paper; huggingface-hub 2.2.0 needs 8.4.2 or later
