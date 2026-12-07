@@ -73,7 +73,8 @@ COLUMNS = {
     "mean_score": "mean over the same fold rows of R² and ROC-AUC; a fold where a pipeline fails (R² far below 0) pulls it down",
     "median_time_per_1k_s": "median over the same fold rows of the total run time (encoding, training, prediction) in s per 1,000 samples",
     "fold_rows": "fold rows present; fewer than fold_rows_expected means incomplete",
-    "pareto_front": "the median score is strictly higher than that of every faster pipeline of the view",
+    "pareto_front": "the median score is strictly higher than that of every faster pipeline of the view; API models are "
+                    "left out and never on it",
     "overlap": "true when the maintainer marked the pre-training data of the model, or of the encoder, as possibly "
                "overlapping STRABLE's tables (the page's ∩ mark; results.json links the evidence)",
     "note": "the maintainer's note on the pipeline, e.g. a detail of how it was run; empty when none",
@@ -263,12 +264,14 @@ def build(results_dir: Path, out: Path = ROOT / "site" / "results.json", models=
 
 
 def long_table(data: dict) -> pd.DataFrame:
-    """All views in long format: one row per pipeline and view, with its place on the Pareto front."""
+    """All views in long format: one row per pipeline and view, with its place on the Pareto front.
+
+    The front leaves out the API models, as on the page: their time comes from their provider's hardware, unknown here."""
     rows = []
     for view in VIEW_KEYS.values():
         have = [p for p in data["pipelines"] if p.get(view)]
         board = pd.DataFrame([{"id": p["id"], "score": p[view][0], "total_per_1k": p[view][1]} for p in have
-                              if p[view][1] is not None], columns=["id", "score", "total_per_1k"]).set_index("id")
+                              if p[view][1] is not None and not p.get("api")], columns=["id", "score", "total_per_1k"]).set_index("id")
         front = set(pareto_front(board))
         for p in have:
             score, time, n, expected, mean = p[view]
