@@ -1,4 +1,5 @@
-"""TabPFN-4-Plus (Prior Labs): TabPFN-4 end to end on Prior Labs' hosted API, with the API's own text processing.
+"""TabPFN-4-Plus (Prior Labs): TabPFN-4 end to end on Prior Labs' hosted API, with the API's own text processing:
+"TabPFN-4 Plus, the default in our API" (https://priorlabs.ai/technical-reports/tabpfn-4-preview).
 
 Prior Labs' client, tabpfn-client, as its documentation says: ``create_default_for_version("v4")``, every setting at
 its default (no Thinking), the raw table sent as it is, its string columns in the pandas ``string`` dtype "so they can
@@ -38,10 +39,10 @@ class Model(StrableModel):
         """The service's version and its seconds: the fit and the prediction, without the waits in its queue."""
         self.api_version = self.model_._last_meta.get("package_version")
         times = self.model_.get_timings()
-        if times["fit"] and times["predict"]:
-            self.api_seconds = sum(times[call].get(stage) or 0.0 for call, stage in [
-                ("fit", "train_set_transform_s"), ("fit", "fit_s"),
-                ("predict", "test_set_transform_s"), ("predict", "predict_s")])
+        stages = [(times[call] or {}).get(stage) for call, stage in [
+            ("fit", "train_set_transform_s"), ("fit", "fit_s"), ("predict", "test_set_transform_s"), ("predict", "predict_s")]]
+        if None not in stages:  # else the board keeps its own wall-clock time
+            self.api_seconds = sum(stages)
 
     def predict(self, X):
         if self.task != "regression":
