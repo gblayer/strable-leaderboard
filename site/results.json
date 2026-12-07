@@ -1,7 +1,11 @@
 {
- "version": "v0.1.33",
+ "version": "v0.1.34",
  "built": "2026-12-07",
  "history": [
+  {
+   "version": "v0.1.34",
+   "note": "Added TILE + TabPFN-4 (5 TILE encoders)"
+  },
   {
    "version": "v0.1.33",
    "note": "Pareto Front computed without the API models (ChakraTab, TabPFN-4-Plus)"
@@ -5053,6 +5057,166 @@
     96,
     96,
     0.8678
+   ]
+  },
+  {
+   "id": "tile+tabpfn-4",
+   "enc": "TILE-Llama3.1-8B",
+   "lrn": "TabPFN-4",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "api",
+   "api": true,
+   "api_version": "10.3.0",
+   "api_time_reported": true,
+   "both": [
+    0.8372,
+    16.8123,
+    324,
+    324,
+    0.7903
+   ],
+   "reg": [
+    0.7465,
+    16.1343,
+    228,
+    228,
+    0.7533
+   ],
+   "clf": [
+    0.9071,
+    19.1567,
+    96,
+    96,
+    0.8782
+   ]
+  },
+  {
+   "id": "tile-1b+tabpfn-4",
+   "enc": "TILE-Llama3.2-1B",
+   "lrn": "TabPFN-4",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "api",
+   "api": true,
+   "api_version": "10.3.0",
+   "api_time_reported": true,
+   "both": [
+    0.8247,
+    6.2498,
+    324,
+    324,
+    0.7835
+   ],
+   "reg": [
+    0.7417,
+    6.1453,
+    228,
+    228,
+    0.7449
+   ],
+   "clf": [
+    0.903,
+    6.2907,
+    96,
+    96,
+    0.8752
+   ]
+  },
+  {
+   "id": "tile-70b+tabpfn-4",
+   "enc": "TILE-Llama3.1-70B",
+   "lrn": "TabPFN-4",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "api",
+   "api": true,
+   "api_version": "10.3.0",
+   "api_time_reported": true,
+   "both": [
+    0.8382,
+    39.6668,
+    324,
+    324,
+    0.797
+   ],
+   "reg": [
+    0.7669,
+    38.5553,
+    228,
+    228,
+    0.7616
+   ],
+   "clf": [
+    0.9121,
+    46.0911,
+    96,
+    96,
+    0.881
+   ]
+  },
+  {
+   "id": "tile-gemma-12b+tabpfn-4",
+   "enc": "TILE-Gemma3-12B",
+   "lrn": "TabPFN-4",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "api",
+   "api": true,
+   "api_version": "10.3.0",
+   "api_time_reported": true,
+   "both": [
+    0.8358,
+    29.0134,
+    324,
+    324,
+    0.7928
+   ],
+   "reg": [
+    0.7483,
+    28.5251,
+    228,
+    228,
+    0.7565
+   ],
+   "clf": [
+    0.9082,
+    36.9471,
+    96,
+    96,
+    0.879
+   ]
+  },
+  {
+   "id": "tile-gemma-1b+tabpfn-4",
+   "enc": "TILE-Gemma3-1B",
+   "lrn": "TabPFN-4",
+   "kind": "modular",
+   "variant": "default",
+   "hw": "api",
+   "api": true,
+   "api_version": "10.3.0",
+   "api_time_reported": true,
+   "both": [
+    0.8235,
+    5.4273,
+    324,
+    324,
+    0.7835
+   ],
+   "reg": [
+    0.7427,
+    5.3048,
+    228,
+    228,
+    0.7448
+   ],
+   "clf": [
+    0.9038,
+    5.7548,
+    96,
+    96,
+    0.8754
    ]
   },
   {

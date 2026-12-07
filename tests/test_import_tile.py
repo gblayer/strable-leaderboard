@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_site_data import PAPER  # noqa: E402
 from import_paper_results import convert  # noqa: E402
-from import_tile_results import hardware_of, imported, merge, select  # noqa: E402
+from import_tile_results import hardware_of, imported, merge, reported_seconds, select  # noqa: E402
 from strable_leaderboard import RESERVED  # noqa: E402
 from strable_leaderboard.encoders import ENCODERS, NAMES  # noqa: E402
 
@@ -29,17 +29,17 @@ def test_tile_selection():
                      for m in ("tabpfn-2.5", "tabicl-v2", "tabpfn-3", "tabpfn-3.5", "causilo", "kumo-tabular",
                                "kumo-tabular-medium", "kumo-tabular-small")),
                    *(f"{e}+{m}" for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")
-                     for m in ("causilo-1.5", "seldon", "seldon-mini", "inpriora"))}
+                     for m in ("causilo-1.5", "seldon", "seldon-mini", "inpriora", "tabpfn-4"))}
     assert all(p["variant"] == "default" for p in rows)
     held = {f"{p['encoder']}+{p['model']}" for p in rows if p.get("hold")}
     assert held == {"tile+exaone-tabular"}  # listed, not imported
     assert {f"{p['encoder']}+{p['model']}" for ms in imported(SELECTION["pipelines"]).values() for p in ms.values()} == ids - held
     assert "tfidf" in ENCODERS  # Tf-Idf + Causilo: the id the runner gives models/causilo with its tfidf encoder
     windows = {p["model"]: p["where"]["feature_window"] for p in rows if p["encoder"] == "tile"}  # one per learner
-    assert windows["tabpfn-2.5"] == "200-400" and windows["exaone-tabular"] == "150-400"
+    assert windows["tabpfn-2.5"] == "200-400" and windows["exaone-tabular"] == "150-400" and windows["tabpfn-4"] == "400-1200"
     assert {windows[k] for k in ("kumo-tabular", "kumo-tabular-medium", "kumo-tabular-small", "chakra-tab-medium")} == {"200-600"}
     api = [p for p in rows if p.get("hardware") == "api"]  # an API learner: its version, no GPU
-    assert {p["model"] for p in api} == {"chakra-tab-medium"} and all(p.get("api_version") for p in api)
+    assert {p["model"] for p in api} == {"chakra-tab-medium", "tabpfn-4"} and all(p.get("api_version") for p in api)
     assert [p.get("date") for p in rows if p["encoder"] == "tfidf"] == ["2026-09", None, None]  # Causilo: its own date
     tile = [p["where"] for p in rows if p["encoder"] == "tile"]
     assert all(w["model"] == "llama3_14_layers_v2|cell_meanpool|include_numbers|clean" and w["window_total"] for w in tile)
@@ -52,13 +52,14 @@ def test_tile_selection():
     assert {m: w["feature_window"] for m, w in gemma.items()} == {m: w for m, w in windows.items() if m in gemma}
     for enc, model in [("tile-1b", "llama-3.2-1b_10_layers_v2"), ("tile-gemma-1b", "gemma-3-1b_9_layers_v2")]:  # the same windows
         small = {p["model"]: p["where"] for p in rows if p["encoder"] == enc}
-        assert len(small) == 12 and all(w["model"] == model + "|cell_meanpool|include_numbers|clean" for w in small.values())
+        assert len(small) == 13 and all(w["model"] == model + "|cell_meanpool|include_numbers|clean" for w in small.values())
         assert {m: w["feature_window"] for m, w in small.items()} == {m: w for m, w in windows.items() if m in small}
     assert tuple(PAPER["encoders"][e] for e in ("tile", "tile-70b", "tile-gemma-12b", "tile-1b", "tile-gemma-1b")) == (
         "TILE-Llama3.1-8B", "TILE-Llama3.1-70B", "TILE-Gemma3-12B", "TILE-Llama3.2-1B", "TILE-Gemma3-1B")  # the board's names
     assert PAPER["learners"]["causilo"] == "Causilo 1.0"
     assert PAPER["learners"]["causilo-1.5"] == "Causilo 1.5"  # one more TILE learner, Nov 2026
     assert (PAPER["learners"]["seldon"], PAPER["learners"]["seldon-mini"]) == ("Seldon", "Seldon-mini")
+    assert PAPER["learners"]["tabpfn-4"] == "TabPFN-4"  # on Prior Labs' API, Dec 2026, on the five TILE encoders
     assert PAPER["learners"]["inpriora"] == "Inpriora"  # one more TILE learner, Nov 2026, on the five TILE encoders
     case = [p for p in rows if p["encoder"] == "case"]  # CASE alone, at its pinned commit, every column raw
     assert PAPER["encoders"]["case"] == "CASE" and len(case) == 8
@@ -71,6 +72,20 @@ def test_tile_selection():
     paper = yaml.safe_load((ROOT / "scripts" / "paper_selection.yaml").read_text())
     for key in ("learners", "encoders"):  # one display name per id
         assert all(paper[key].get(k, v) == v and NAMES.get(k, v) == v for k, v in SELECTION[key].items())
+
+
+def test_the_time_of_a_row_whose_provider_reports_it():
+    """TILE's encoding plus the provider's time, not the measured call; the other rows keep their run_time."""
+    table = next(t for t, v in TABLES.items() if v["task"] == "regression")
+    row = dict(data_name=table, r2=0.5, roc_auc=None, preprocess_time="[10.0]")
+    frame = pd.DataFrame([dict(row, method="api", fold_index=0, run_time="[19.0]", api_seconds=2.5),
+                          dict(row, method="gpu", fold_index=0, run_time="[14.0]", api_seconds=None)])
+    pipelines = {"a.csv": {"api": dict(model="tabpfn-4", encoder="tile", variant="default", hardware="api"),
+                           "gpu": dict(model="causilo", encoder="tile", variant="default")}}
+    frames = {"a.csv": select(frame, pipelines["a.csv"])}
+    df, problems = convert(frames, TABLES, pipelines)
+    assert not problems and list(df["total_s"]) == [12.5, 14.0]
+    assert reported_seconds(df, frames, pipelines) == [2.5, None]
 
 
 def test_the_hardware_of_imported_rows():

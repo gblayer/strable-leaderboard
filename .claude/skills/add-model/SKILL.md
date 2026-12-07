@@ -34,7 +34,7 @@ Never leave a template value (`My Model`, `my-model==1.0.0`, `0123456789abcdef`,
 
 ## 2. Folder
 
-`cp -r models/_template models/<name>`: lowercase letters, digits, dots and hyphens, one folder per model version. Never a name the maintainer keeps for herself: the paper's learners `ridge`, `xgboost`, `extratrees`, `catboost`, `tabpfn-2.5`, `tabicl-v2`, `realmlp`, `tabm`, `mambular`, `contexttab`, `tabstar`, `tarte`, `causilo`, `causilo-1.5`, `kumo-tabular-small`, `kumo-tabular-medium`, `seldon`, `seldon-mini` and `inpriora`; nor a name starting with `test-` (the maintainer's test runs). The gate refuses them.
+`cp -r models/_template models/<name>`: lowercase letters, digits, dots and hyphens, one folder per model version. Never a name the maintainer keeps for herself: the paper's learners `ridge`, `xgboost`, `extratrees`, `catboost`, `tabpfn-2.5`, `tabicl-v2`, `realmlp`, `tabm`, `mambular`, `contexttab`, `tabstar`, `tarte`, `causilo`, `causilo-1.5`, `kumo-tabular-small`, `kumo-tabular-medium`, `seldon`, `seldon-mini`, `inpriora` and `tabpfn-4`; nor a name starting with `test-` (the maintainer's test runs). The gate refuses them.
 
 ## 3. `model.py`
 
