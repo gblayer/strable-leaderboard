@@ -1,0 +1,18 @@
+# A test of TabPFN-4-Plus (Prior Labs) on its hosted API: outer fold 0 of the three smoke tables, never on the board.
+# Fields from Prior Labs' documentation (https://docs.priorlabs.ai/models).
+name: TabPFN-4-Plus
+version: "v4"                 # the API's default checkpoint of TabPFN-4 (model_path v4_default)
+end_to_end: true              # the API processes the text columns itself
+tasks: [regression, binary, multiclass]
+variant: default              # every setting of the client and the API at its default, no Thinking
+hardware: api
+api:
+  auth: Bearer
+  concurrency: 4              # the API allows 60 fits and 60 predictions a minute, 1,000 and 1,500 an hour
+
+package: tabpfn-client==0.11.4
+checkpoint: null              # runs on Prior Labs' servers
+licence: Prior Labs API terms
+pretraining_data: not disclosed
+
+code: https://github.com/PriorLabs/tabpfn-client
