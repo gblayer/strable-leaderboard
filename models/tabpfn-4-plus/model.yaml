@@ -1,5 +1,4 @@
-# A test of TabPFN-4-Plus (Prior Labs) on its hosted API: outer fold 0 of the three smoke tables, never on the board.
-# Fields from Prior Labs' documentation (https://docs.priorlabs.ai/models).
+# TabPFN-4-Plus (Prior Labs), on its hosted API. Fields from Prior Labs' documentation (https://docs.priorlabs.ai/models).
 name: TabPFN-4-Plus
 version: "v4"                 # the API's default checkpoint of TabPFN-4 (model_path v4_default)
 end_to_end: true              # the API processes the text columns itself
@@ -15,4 +14,5 @@ checkpoint: null              # runs on Prior Labs' servers
 licence: Prior Labs API terms
 pretraining_data: not disclosed
 
+paper: https://priorlabs.ai/technical-reports/tabpfn-4-preview
 code: https://github.com/PriorLabs/tabpfn-client
