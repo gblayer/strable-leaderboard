@@ -914,7 +914,7 @@ function renderTable(list, front, rows) {
         gr.appendChild(td); tbody.appendChild(gr);
       }
     }
-    const tr = el('tr', 'row' + (i < nTop ? ' top' : '') + (i === 0 ? ' top-first' : '') + (i === nTop - 1 ? ' top-last' : '')); tr.tabIndex = 0; tr.dataset.id = d.id;
+    const tr = el('tr', 'row' + (i < nTop ? ' top' : '') + (i === 0 && nTop ? ' top-first' : '') + (i === nTop - 1 ? ' top-last' : '')); tr.tabIndex = 0; tr.dataset.id = d.id;
     tr.setAttribute('aria-label', ordinal(i + 1) + ', ' + pipeName(d) + (d.kind === 'e2e' ? ', end-to-end' : ', modular') + ', ' + T.metric + ' ' + fmtS(d.s) + ', ' + timeText(d) + (d.api ? '' : ', ' + hwText(d)) + (d.note ? ', note: ' + d.note : '') + (d.incomplete ? ', out of GPU memory on some folds, ' + foldsText(d) : '') + (d.overlap ? ', ' + OVERLAP_NAME : '') + (d.api ? ", runs on the provider's servers" : '') + (front.has(d.id) ? ', on the Pareto Front' : ', not on the Pareto Front'));
     tr.appendChild(el('td', 'rank', ordinal(i + 1)));
     const td = el('td'); const p = el('div', 'pipe');
@@ -1006,7 +1006,7 @@ function renderPlot(list, front) {
 
   const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
   const fr = list.filter((d) => front.has(d.id)).sort((a, b) => a.t - b.t);
-  svg.setAttribute('aria-label', 'Scatter of ' + T.axis + ' against ' + TIME_AXIS + '. The ideal corner is top left. Pareto Front: ' + fr.map(pipeName).join(', ') + '.');
+  svg.setAttribute('aria-label', 'Scatter of ' + T.axis + ' against ' + TIME_AXIS + '. The ideal corner is top left.' + (fr.length ? ' Pareto Front: ' + fr.map(pipeName).join(', ') + '.' : ''));
   const defs = sv('defs', {});
   const mk = sv('marker', { id: 'better-head', viewBox: '0 0 10 10', refX: '6', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
   mk.appendChild(sv('path', { class: 'better-head', d: 'M0 0 L10 5 L0 10 z' }));
