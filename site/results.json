@@ -1,7 +1,11 @@
 {
- "version": "v0.1.31",
- "built": "2026-12-03",
+ "version": "v0.1.32",
+ "built": "2026-12-07",
  "history": [
+  {
+   "version": "v0.1.32",
+   "note": "Added TabPFN-4-Plus v4"
+  },
   {
    "version": "v0.1.31",
    "note": "Inpriora with the five TILE encoders and TabFM with MiniLM, Llama-3.1-8B and Qwen-3-8B, tagged OOM"
@@ -5045,6 +5049,38 @@
     96,
     96,
     0.8678
+   ]
+  },
+  {
+   "id": "tabpfn-4-plus",
+   "enc": "",
+   "lrn": "TabPFN-4-Plus",
+   "kind": "e2e",
+   "variant": "default",
+   "hw": "api",
+   "api": true,
+   "api_version": "10.3.0",
+   "api_time_reported": true,
+   "both": [
+    0.843,
+    0.7711,
+    324,
+    324,
+    0.7872
+   ],
+   "reg": [
+    0.7489,
+    0.7234,
+    228,
+    228,
+    0.7489
+   ],
+   "clf": [
+    0.904,
+    0.9255,
+    96,
+    96,
+    0.878
    ]
   },
   {
