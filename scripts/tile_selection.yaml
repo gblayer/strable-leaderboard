@@ -73,8 +73,8 @@ date: "2026-10"  # when the source rows were computed; a pipeline's own `date` o
 # default settings at the feature window 200-800, with each TILE encoder's embeddings, 30 Nov-1 Dec 2026.
 
 # TabPFN-4 (Prior Labs; https://priorlabs.ai/technical-reports/tabpfn-4-preview) runs on Prior Labs' API, called with the
-# package tabpfn-client 0.11.2 at its defaults (checkpoint v4_default). It is one more learner of the TILE pipelines, run by
-# the board's maintainer with TILE's code and default settings, at the feature window 400-1200 of a search on TILE's 27
+# package tabpfn-client 0.11.2 at its defaults (checkpoint v4_default), except ignore_pretraining_limits=True, as for the
+# board's TabPFN-3 and TabPFN-3.5. It is one more learner of the TILE pipelines, run by the board's maintainer with TILE's code and default settings, at the feature window 400-1200 of a search on TILE's 27
 # probing tables with TILE-Llama3.1-8B's embeddings, Dec 2026. Its time is TILE's encoding (preprocess_time) plus the
 # processing, fit and prediction time the API reports (api_seconds), without the wait in its queue.
 
