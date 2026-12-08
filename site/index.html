@@ -647,7 +647,7 @@ a.linkbtn { display: inline-flex; align-items: center; text-decoration: none; }
         </div>
       </div>
     </div>
-    <p class="note">The plot follows the Task, Score, Encoders, Learners and Compute chosen above; the CSV, JSON and XLSX rankings and the learner × encoder matrix (one row per learner, one column per encoder, - where the view has no such pipeline, end-to-end models left out) follow them and the Sort. File names carry these choices. The Parquet file holds all three views at once, one row per pipeline and view. The raw results hold every fold: one row per pipeline, table and outer fold, with its score and run time. <span class="form-msg" id="dl-msg" role="status"></span></p>
+    <p class="note">The plot follows the Task, Score, Encoders, Learners and Compute chosen above; the CSV, JSON and XLSX rankings and the learner × encoder matrix (one row per learner, one column per encoder, - where the view has no such pipeline, end-to-end models left out) follow them and the Sort. File names carry these choices. The Parquet file holds all three views at once, one row per pipeline and view; its Pareto Front is always computed without the API models. The raw results hold every fold: one row per pipeline, table and outer fold, with its score and run time. <span class="form-msg" id="dl-msg" role="status"></span></p>
   </section>
 
   <section class="history" id="history" aria-labelledby="history-title">
@@ -1348,7 +1348,7 @@ $('cite-modal').addEventListener('keydown', (ev) => {
 /* ---------- downloads: the plot and the ranking of the current view ---------- */
 const VIEW_NAMES = { both: 'Both (R² & AUC)', reg: 'Regression (R²)', clf: 'Classification (AUC)' };
 const SORT_NAMES = { pareto: 'Pareto Front first', score: 'by score', time: 'by time' };
-const viewName = () => VIEW_NAMES[state.task] + ', ' + state.score + ' score' + filterText(', ') + (hidingOverlap() ? ', models marked ∩ hidden' : '') + (hidingApi() ? ', API models hidden' : apiInFront() ? ', API models in the Pareto Front' : '');
+const viewName = () => VIEW_NAMES[state.task] + ', ' + state.score + ' score' + filterText(', ') + (hidingOverlap() ? ', models marked ∩ hidden' : '') + (hidingApi() ? ', API models hidden' : apiInFront() ? ', Pareto Front computed with the API models' : '');
 const COLUMNS = {
   rank: 'position in the current order',
   pipeline: 'encoder + learner, or the learner alone for end-to-end pipelines',
