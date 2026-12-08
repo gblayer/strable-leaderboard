@@ -177,6 +177,7 @@ def test_api_pipelines_are_marked(tmp_path):
     long = pd.read_parquet(tmp_path / "results.parquet")  # the downloads carry a true/false api column
     assert long["api"].dtype == bool and set(long.loc[long["id"] == "tfidf+chakra", "api"]) == {True}
     assert not long.loc[long["id"] == "tfidf+ridge", "api"].any()
+    assert set(long.loc[long["pareto_front"], "id"]) == {"tfidf+ridge"}  # an API model is never on the Pareto front
     for folds in [pd.read_parquet(tmp_path / "results_per_fold.parquet"), pd.read_csv(tmp_path / "results_per_fold.csv")]:
         assert folds.loc[folds["id"] == "tfidf+chakra", "api"].all() and not folds.loc[folds["id"] == "tfidf+ridge", "api"].any()
     chakra["api"] = "yes"

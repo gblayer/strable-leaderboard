@@ -727,7 +727,7 @@ const README = 'https://github.com/gblayer/strable-leaderboard#submit-a-model'; 
 const OVERLAP_NAME = 'possible pre-training overlap';
 const OVERLAP_TIP = "Possible overlap between this model's pre-training data and STRABLE tables.";
 const API_NAME = 'API model';
-const API_TIP = "Runs on the provider's servers, not verified.";
+const API_TIP = "Runs on the provider's servers, not verified; not part of the Pareto Front.";
 const API_PROVIDER = { 'ChakraTab (medium)': 'YHat Labs', 'TabPFN-4-Plus': 'Prior Labs' };  // the name shown after "the provider" in the time's text
 const API_NOTE = { 'ChakraTab (medium)': 'ChakraTab: YHat-reported time + encoding', 'TabPFN-4-Plus': 'TabPFN-4-Plus: Prior Labs-reported time' };  // under the table, for the models listed with their provider's time
 const SITE = 'https://gblayer.github.io/strable-leaderboard/';
@@ -802,8 +802,9 @@ function items(task) {
   }
   return rows;
 }
+/* The Pareto Front, without the API models: their time comes from their provider's hardware, unknown here. */
 function paretoSet(list) {
-  const byTime = list.filter((d) => !Number.isNaN(d.t)).sort((a, b) => a.t - b.t || b.s - a.s);
+  const byTime = list.filter((d) => !d.api && !Number.isNaN(d.t)).sort((a, b) => a.t - b.t || b.s - a.s);
   const ids = new Set(); let best = -Infinity;
   for (const it of byTime) { if (it.s > best + 1e-12) { ids.add(it.id); best = it.s; } }
   return ids;
@@ -913,7 +914,7 @@ function renderTable(list, front, rows) {
         gr.appendChild(td); tbody.appendChild(gr);
       }
     }
-    const tr = el('tr', 'row' + (i < nTop ? ' top' : '') + (i === 0 ? ' top-first' : '') + (i === nTop - 1 ? ' top-last' : '')); tr.tabIndex = 0; tr.dataset.id = d.id;
+    const tr = el('tr', 'row' + (i < nTop ? ' top' : '') + (i === 0 && nTop ? ' top-first' : '') + (i === nTop - 1 ? ' top-last' : '')); tr.tabIndex = 0; tr.dataset.id = d.id;
     tr.setAttribute('aria-label', ordinal(i + 1) + ', ' + pipeName(d) + (d.kind === 'e2e' ? ', end-to-end' : ', modular') + ', ' + T.metric + ' ' + fmtS(d.s) + ', ' + timeText(d) + (d.api ? '' : ', ' + hwText(d)) + (d.note ? ', note: ' + d.note : '') + (d.incomplete ? ', out of GPU memory on some folds, ' + foldsText(d) : '') + (d.overlap ? ', ' + OVERLAP_NAME : '') + (d.api ? ", runs on the provider's servers" : '') + (front.has(d.id) ? ', on the Pareto Front' : ', not on the Pareto Front'));
     tr.appendChild(el('td', 'rank', ordinal(i + 1)));
     const td = el('td'); const p = el('div', 'pipe');
@@ -1005,7 +1006,7 @@ function renderPlot(list, front) {
 
   const svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img' });
   const fr = list.filter((d) => front.has(d.id)).sort((a, b) => a.t - b.t);
-  svg.setAttribute('aria-label', 'Scatter of ' + T.axis + ' against ' + TIME_AXIS + '. The ideal corner is top left. Pareto Front: ' + fr.map(pipeName).join(', ') + '.');
+  svg.setAttribute('aria-label', 'Scatter of ' + T.axis + ' against ' + TIME_AXIS + '. The ideal corner is top left.' + (fr.length ? ' Pareto Front: ' + fr.map(pipeName).join(', ') + '.' : ''));
   const defs = sv('defs', {});
   const mk = sv('marker', { id: 'better-head', viewBox: '0 0 10 10', refX: '6', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
   mk.appendChild(sv('path', { class: 'better-head', d: 'M0 0 L10 5 L0 10 z' }));
@@ -1132,8 +1133,8 @@ function renderTicker(list, front) {
   const top = state.task === 'both' ? 'TOP SCORE ' : 'TOP ' + TASKS[state.task].metric + ' ';
   const msgs = [
     [top, fmtS(best.s), ' · ' + pipeName(best)],
-    ['FASTEST ON THE PARETO FRONT ', pipeName(fr[0]), ' · ' + fmtT(fr[0].t) + ' per 1K samples'],
-    ['★ PARETO FRONT ', String(fr.length), ' pipelines'],
+    ...(fr.length ? [['FASTEST ON THE PARETO FRONT ', pipeName(fr[0]), ' · ' + fmtT(fr[0].t) + ' per 1K samples'],
+      ['★ PARETO FRONT ', String(fr.length), ' pipelines']] : []),  // no front when only API models are listed
     ['VERSION ', VERSION, ' · ' + N_ALL + ' tables · ' + N_REG + ' regression · ' + N_CLF + ' classification']
   ];
   for (let rep = 0; rep < 2; rep++) {
@@ -1247,6 +1248,7 @@ function render() {
   $('ctl-api').hidden = !anyApi();  // no switch while the board has no API model
   $('legend-api').hidden = !list.some((d) => d.api);
   const apiNotes = Object.keys(API_NOTE).filter((lrn) => list.some((d) => d.apiTimeReported && d.lrn === lrn)).map((lrn) => API_NOTE[lrn]);
+  if (list.some((d) => d.api)) apiNotes.push('API models are not part of the Pareto Front');
   $('api-note-text').textContent = apiNotes.join(' · ');
   $('api-note').hidden = !apiNotes.length;
   $('dl-view').textContent = viewName() + ', ' + SORT_NAMES[state.sort];
@@ -1355,7 +1357,7 @@ const COLUMNS = {
     reg: 'mean R² over the 76 regression tables x 3 outer folds (fewer for an OOM pipeline); a fold where a pipeline fails (R² far below 0) pulls it down', clf: 'mean ROC-AUC over the 32 classification tables x 3 outer folds (fewer for an OOM pipeline)' },
   median_time_per_1k_s: 'median over the same fold rows of the total run time (encoding, training, prediction) in seconds per 1,000 samples',
   note: 'the maintainer\'s note on the pipeline, e.g. a detail of how it was run; empty when none',
-  pareto_front: 'yes when the score (median or mean, as in the view) is strictly higher than that of every faster pipeline'
+  pareto_front: 'yes when the score (median or mean, as in the view) is strictly higher than that of every faster pipeline, API models left out'
 };
 /* Libraries for PDF and XLSX, loaded only when those buttons are clicked. */
 const LIBS = {
@@ -1569,7 +1571,7 @@ const TOUR = [
   { sel: '#ctl-overlap', block: 'center',
     text: 'Overlap ∩. A small ∩ marks models whose pre-training data may include some STRABLE tables. Show, the default, keeps every model; Hide leaves these ones out of the table and the plot.' },
   { sel: '#ctl-api', block: 'center',
-    text: "API. A small teal API pill, and a round marker on the plot, mark models that run on their provider's servers: this leaderboard is a third party, and their time is the one the provider reports, not verified here, plus this leaderboard's encoding time. Show, the default, keeps them; Hide leaves them out of the table and the plot." },
+    text: "API. A small teal API pill, and a round marker on the plot, mark models that run on their provider's servers: this leaderboard is a third party, and their time is the one the provider reports, not verified here, plus this leaderboard's encoding time. They are not part of the Pareto Front. Show, the default, keeps them; Hide leaves them out of the table and the plot." },
   { sel: '#tbl-card', block: 'center', hot: 'contexttab',
     text: 'The table holds every pipeline ever run: scroll inside it. Tags mark end-to-end, tuned and OOM rows (out of GPU memory on some folds; hover OOM for the share of folds completed), ∩ marks models whose pre-training may overlap STRABLE, API those that run on their provider\'s servers, a star marks the Pareto Front, and hovering a row lights its point in the plot.' },
   { sel: '#plot-card', block: 'center', hot: 'tfidf+tabpfn-2.5',

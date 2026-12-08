@@ -1,7 +1,11 @@
 {
- "version": "v0.1.32",
+ "version": "v0.1.33",
  "built": "2026-12-07",
  "history": [
+  {
+   "version": "v0.1.33",
+   "note": "Pareto Front computed without the API models (ChakraTab, TabPFN-4-Plus)"
+  },
   {
    "version": "v0.1.32",
    "note": "Added TabPFN-4-Plus v4"
