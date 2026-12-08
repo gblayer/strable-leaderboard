@@ -12,7 +12,9 @@ it (the GPU its job logs show); with ``encoder_gpu``, also the encoder's GPU whe
 one. A pipeline whose selection says ``hardware: api`` (a learner behind its
 provider's API) also gets the ``api_version`` its selection gives. For TILE, ``run_time`` counts the
 language-model extraction of the whole table, the reduction and the target encoding, then fit and
-predict, as the runner counts an encoder's extraction time. In each results file, rows of the same
+predict, as the runner counts an encoder's extraction time. A source row that records the time its
+provider reports (column ``api_seconds``) counts it instead of the measured fit and predict, as the
+runner does: ``preprocess_time`` (TILE's encoding) plus ``api_seconds``, also kept as a column. In each results file, rows of the same
 (encoder, variant, table, fold) are replaced and all others kept.
 """
 
@@ -37,7 +39,8 @@ SELECTION = ROOT / "scripts" / "tile_selection.yaml"
 
 
 def select(frame: pd.DataFrame, methods: dict) -> pd.DataFrame:
-    """The rows of the listed methods at their ``where`` settings, with ``run_time`` in seconds."""
+    """The rows of the listed methods at their ``where`` settings, with ``run_time`` in seconds: for a row
+    with the provider's ``api_seconds``, the encoding (``preprocess_time``) plus that time."""
     keep = pd.Series(False, index=frame.index)
     for method, p in methods.items():
         rows = frame["method"] == method
@@ -46,7 +49,21 @@ def select(frame: pd.DataFrame, methods: dict) -> pd.DataFrame:
         keep |= rows
     sel = frame[keep]
     # TILE's CSV writes times as one-element lists: "[143.8712]"
-    return sel.assign(run_time=pd.to_numeric(sel["run_time"].astype(str).str.strip("[]")))
+    def seconds(column):
+        return pd.to_numeric(sel[column].astype(str).str.strip("[]"))
+
+    run_time = seconds("run_time")
+    if "api_seconds" in sel:
+        run_time = run_time.where(sel["api_seconds"].isna(), seconds("preprocess_time") + sel["api_seconds"])
+    return sel.assign(run_time=run_time)
+
+
+def reported_seconds(df: pd.DataFrame, frames: dict, pipelines: dict) -> list:
+    """Each converted row's ``api_seconds``, the time its provider reports, None when its source row has none."""
+    found = {(p["model"], p["encoder"], p["variant"], r["data_name"], int(r["fold_index"])): r["api_seconds"]
+             for csv, methods in pipelines.items() if "api_seconds" in frames[csv] for method, p in methods.items()
+             for r in frames[csv][frames[csv]["method"] == method].to_dict("records") if pd.notna(r["api_seconds"])}
+    return [found.get(key) for key in zip(df["model"], df["encoder"], df["variant"], df["table"], df["fold"])]
 
 
 def hardware_of(df: pd.DataFrame, frames: dict, pipelines: dict) -> list[str]:
@@ -108,6 +125,7 @@ def main(argv=None) -> int:
                 for methods in pipelines.values() for p in methods.values() if "api_version" in p}
     if versions:
         df["api_version"] = [versions.get(key) for key in zip(df["model"], df["encoder"], df["variant"])]
+    df["api_seconds"] = reported_seconds(df, frames, pipelines)
     args.out.mkdir(exist_ok=True)
     for model, rows in df.groupby("model"):
         out = args.out / f"{model}.csv"
