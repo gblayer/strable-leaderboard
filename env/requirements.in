@@ -69,3 +69,6 @@ tabpfn-common-utils==0.2.23  # 0.2.9 in the paper; tabpfn-client needs 0.2.10 or
 
 # tests
 pytest==9.0.2
+
+# Thinkcat-Small (models/thinkcat-small)
+thinkcat==1.0.2

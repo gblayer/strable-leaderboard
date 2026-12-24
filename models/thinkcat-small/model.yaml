@@ -1,0 +1,16 @@
+name: Thinkcat-Small
+version: "v1.0.2"
+end_to_end: false
+tasks: [regression, binary, multiclass]
+variant: default
+hardware: gpu
+
+package: thinkcat==1.0.2
+checkpoint:
+  repo: Thinkcat-Labs/Thinkcat
+  revision: 4c3453c7486e9428a4e7a8ab4f9db71c59a2a890  # commit that tag v1.0.0 points to
+  files: [config.json, small/classifier.safetensors, small/regressor.safetensors]
+licence: Apache-2.0 (code) / Thinkcat Non-Commercial Model License v1.0 (weights)
+pretraining_data: synthetic
+
+code: https://github.com/Thinkcat-Labs/Thinkcat
