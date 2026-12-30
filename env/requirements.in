@@ -81,3 +81,4 @@ boosticl @ git+https://github.com/Ofirlin/BoostICL@bbb6912e14027a5320ffb9bcfcaee
 
 # RefineICL-2 (models/refineicl-2-native); its declared torch and scipy bounds are overridden, see env/overrides.txt
 refineicl @ git+https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2@4794be330fa7b2c8b76c6100ffdc87688f8af3f2  # not on PyPI: the code in its Hugging Face repository
+target-encoding==2.0.0

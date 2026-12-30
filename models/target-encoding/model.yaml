@@ -1,0 +1,13 @@
+name: Target Encoding
+version: "2.0.0"
+end_to_end: true
+tasks: [regression, binary, multiclass]
+variant: default
+hardware: cpu
+
+package: target-encoding==2.0.0
+checkpoint: null
+licence: MIT
+pretraining_data: none
+
+code: https://github.com/KirillTushin/target_encoding
