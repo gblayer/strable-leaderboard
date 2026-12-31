@@ -1,0 +1,16 @@
+name: TabPOINT
+version: "0.1"
+end_to_end: false               # numbers only: run with each string encoder
+tasks: [regression, binary, multiclass]
+variant: default                # the package's fixed protocol, which has no hyperparameters
+hardware: gpu
+
+package: "tabpoint[fast] @ git+https://github.com/rgklab/tabpoint.git@7f8bd5dea4e70948d7182e35c3e537db3e79f1f5"  # not on PyPI: the code at one commit
+checkpoint:
+  repo: kingofabs/tabpoint      # gated: access is granted on request
+  revision: 97c8abd80ea18dcf620a88a8ed96cd61d463cf42
+  files: [config.json, model.safetensors]
+licence: PolyForm Noncommercial 1.0.0 (code), CC BY-NC 4.0 (weights)
+pretraining_data: synthetic
+
+code: https://github.com/rgklab/tabpoint
